@@ -1,0 +1,40 @@
+databaseChangeLog:
+  - changeSet:
+      id: 1-create-bin-table
+      author: titov anton
+      preConditions:
+        - and:
+            - tableExists:
+                tableName: bin
+            - tableExists:
+                tableName: item_category
+      changes:
+        - createTable:
+            tableName: item
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: quantity
+                  type: bigint
+                  constraints:
+                    nullable: false
+              - column:
+                  name: bin_id
+                  type: bigint
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_item_bin
+                    references: bin(id)
+              - column:
+                  name: item_category
+                  type: bigint
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_item_category
+                    references: item_category(id)

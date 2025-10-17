@@ -1,0 +1,7 @@
+FROM postgres:18-alpine
+
+ENV POSTGRES_USER=user
+ENV POSTGRES_PASSWORD=password
+ENV POSTGRES_DB=Shop
+
+EXPOSE 5432

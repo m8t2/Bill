@@ -1,0 +1,11 @@
+databaseChangeLog:
+  - include:
+      file: classpath:/db/changelog/changeset/changelog-item-category.yaml
+  - include:
+      file: classpath:/db/changelog/changeset/changelog-bin.yaml
+  - include:
+      file: classpath:/db/changelog/changeset/changelog-item.yaml
+  - include:
+      file: classpath:/db/changelog/changeset/changelog-user.yaml
+  - include:
+      file: classpath:/db/changelog/changeset/changelog-product.yaml

@@ -1,0 +1,35 @@
+databaseChangeLog:
+  - changeSet:
+      id: 1-create-bin-table
+      author: titov anton
+      preConditions:
+        - tableExists:
+            tableName: users
+      changes:
+        - createTable:
+            tableName: bin
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: user_id
+                  type: bigint
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_bin_user
+                    references: users(id)
+              - column:
+                  name: date_created
+                  type: timestamp
+                  constraints:
+                    nullable: false
+              - column:
+                  name: order_status
+                  type: varchar(50)
+                  constraints:
+                    nullable: false
