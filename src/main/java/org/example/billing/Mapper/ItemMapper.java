@@ -12,12 +12,10 @@ public interface ItemMapper {
     ItemDTO toDTO(ItemEntity itemEntity);
 
     @Mapping(target = "bin", ignore = true)
-    @Mapping(target = "itemCategory", ignore = true)
     ItemEntity toEntity(ItemDTO itemDTO);
 
     @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
     @Mapping(target = "bin", ignore = true)
-    @Mapping(target = "itemCategory", ignore = true)
     void updateEntityFromDTO(ItemDTO itemDTO,@MappingTarget ItemEntity itemEntity);
 
     List<ItemEntity> toEntity(List<ItemDTO> itemDTOList);

@@ -1,11 +1,14 @@
 databaseChangeLog:
   - include:
-      file: classpath:/db/changelog/changeset/changelog-item-category.yaml
+      file: classpath:/db/changelog/changeset/item-category/001-changelog-item-category.yaml
   - include:
-      file: classpath:/db/changelog/changeset/changelog-bin.yaml
+      file: classpath:/db/changelog/changeset/user/001-changelog-user.yaml
   - include:
-      file: classpath:/db/changelog/changeset/changelog-item.yaml
+      file: classpath:/db/changelog/changeset/bin/001-create-bin-table.yaml
   - include:
-      file: classpath:/db/changelog/changeset/changelog-user.yaml
+      file: classpath:/db/changelog/changeset/product/001-changelog-product.yaml
   - include:
-      file: classpath:/db/changelog/changeset/changelog-product.yaml
+      file: classpath:/db/changelog/changeset/item/001-changelog-item.yaml
+
+  - include:
+      file: classpath:/db/changelog/changeset/item/002-changelog-item.yaml

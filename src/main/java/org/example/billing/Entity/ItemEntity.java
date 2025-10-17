@@ -32,7 +32,7 @@ public class ItemEntity {
     private BinEntity bin;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "item_category_id",nullable = false)
-    private ItemCategoryEntity itemCategory;
+    @JoinColumn(name = "product_id",nullable = false)
+    private ProductEntity product;
 
 }

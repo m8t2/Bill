@@ -1,24 +1,24 @@
-package org.example.billing.Mapper;
-
-import org.example.billing.DTO.ProductDTO;
-import org.example.billing.Entity.ItemCategoryEntity;
-import org.example.billing.Entity.ProductEntity;
-import org.mapstruct.factory.Mappers;
-
-import java.util.Collections;
-
-class ProductMapperTest {
-
-    private final ProductMapper productMapper = Mappers.getMapper(ProductMapper.class);
-
-    private final ItemCategoryEntity itemCategoryEntity =
-            new ItemCategoryEntity(1L, "Molochnaya produkcia", "ololo", Collections.emptyList());
-
-    private final ProductEntity productEntity =
-            new ProductEntity(1L, "S123", "Moloko", "Svejee moloko", itemCategoryEntity, true);
-
-    private final ProductDTO productDTO =
-            new ProductDTO(1L, "S123", "Moloko", "Svejee moloko", 1L, true);
+//package org.example.billing.Mapper;
+//
+//import org.example.billing.DTO.ProductDTO;
+//import org.example.billing.Entity.ItemCategoryEntity;
+//import org.example.billing.Entity.ProductEntity;
+//import org.mapstruct.factory.Mappers;
+//
+//import java.util.Collections;
+//
+//class ProductMapperTest {
+//
+//    private final ProductMapper productMapper = Mappers.getMapper(ProductMapper.class);
+//
+//    private final ItemCategoryEntity itemCategoryEntity =
+//            new ItemCategoryEntity(1L, "Molochnaya produkcia", "ololo", Collections.emptyList());
+//
+//    private final ProductEntity productEntity =
+//            new ProductEntity(1L, "S123", "Moloko", "Svejee moloko", itemCategoryEntity, true);
+//
+//    private final ProductDTO productDTO =
+//            new ProductDTO(1L, "S123", "Moloko", "Svejee moloko", 1L, true);
 
 //    @Test
 //    @DisplayName("Entity -> DTO")
@@ -99,4 +99,4 @@ class ProductMapperTest {
 //                () -> assertEquals(productDTO.isActive(), e.isActive())
 //        );
 //    }
-}
+//}

@@ -6,6 +6,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
@@ -26,6 +27,10 @@ public class ItemCategoryEntity {
     @Column(length = 500, nullable = false)
     private String description;
 
-    @OneToMany(mappedBy = "itemCategory", cascade = CascadeType.PERSIST, fetch = FetchType.LAZY,orphanRemoval = true )
-    private List<ItemEntity> items;
+    @OneToMany(
+            mappedBy = "category",
+            cascade = {CascadeType.PERSIST, CascadeType.MERGE},
+            fetch = FetchType.LAZY
+    )
+    private List<ProductEntity> products = new ArrayList<>();
 }

@@ -10,15 +10,19 @@ import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.Setter;
 import lombok.ToString;
+import org.hibernate.annotations.CreationTimestamp;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 
 @Entity
-@Data
+@Getter
+@Setter
 @NoArgsConstructor
 @AllArgsConstructor
 @Table(name = "users")
@@ -41,9 +45,11 @@ public class UserEntity {
     @Column(name="user_email", nullable = false, unique = true)
     private String email;
 
+    @CreationTimestamp
     @Column(name = "create_date", nullable = false)
     private LocalDateTime createdAt;
 
+    @CreationTimestamp
     @Column(name ="last_update", nullable = false)
     private LocalDateTime updatedAt;
 

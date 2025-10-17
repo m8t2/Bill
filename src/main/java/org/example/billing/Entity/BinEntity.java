@@ -35,14 +35,16 @@ public class BinEntity {
     @JoinColumn (name = "user_id", nullable = false)
     private UserEntity user;
 
-    @Column(nullable = false,updatable = false)
+    @Column(name = "date_created",nullable = false,updatable = false)
     @CreationTimestamp
     private LocalDateTime dateCreated;
 
-    @Column(nullable = false)
+    @Column(name = "order_status", nullable = false)
     @Enumerated(EnumType.STRING)
+    @CreationTimestamp
     private OrderStatus orderStatus;
 
-    @OneToMany(mappedBy = "bin",cascade = CascadeType.ALL,orphanRemoval = true)
+    @OneToMany(mappedBy = "bin",cascade = CascadeType.ALL)
     List<ItemEntity> items = new ArrayList<>();
+
 }

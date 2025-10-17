@@ -20,6 +20,6 @@ public interface UserMapper {
 
     List<UserEntity> toEntityList(List<UserDTO> userDTOList);
 
-    @Mapping(target = "bins")
+    @Mapping(target = "bins" , ignore = true)
     List<UserDTO> toDTOList(List<UserEntity> userEntityList);
 }

@@ -1,13 +1,16 @@
 databaseChangeLog:
   - changeSet:
-      id: 1-create-bin-table
+      id: 1-create-item-table
       author: titov anton
       preConditions:
-        - tableExists:
-            tableName: users
+        - and:
+            - tableExists:
+                tableName: bin
+            - tableExists:
+                tableName: product
       changes:
         - createTable:
-            tableName: bin
+            tableName: item
             columns:
               - column:
                   name: id
@@ -17,19 +20,21 @@ databaseChangeLog:
                     primaryKey: true
                     nullable: false
               - column:
-                  name: user_id
+                  name: quantity
                   type: bigint
                   constraints:
                     nullable: false
-                    foreignKeyName: fk_bin_user
-                    references: users(id)
               - column:
-                  name: date_created
-                  type: timestamp
+                  name: bin_id
+                  type: bigint
                   constraints:
                     nullable: false
+                    foreignKeyName: fk_item_bin
+                    references: bin(id)
               - column:
-                  name: order_status
-                  type: varchar(50)
+                  name: item_category
+                  type: bigint
                   constraints:
                     nullable: false
+                    foreignKeyName: fk_item_category
+                    references: item_category(id)
