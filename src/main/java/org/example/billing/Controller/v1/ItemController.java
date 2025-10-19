@@ -17,10 +17,10 @@ import java.net.URI;
 @RestController
 @RequestMapping("/api/v1/item")
 public class ItemController {
-//TODO
-    @Autowired
+
     ItemService itemService;
 
+    @Autowired
     public ItemController(ItemService itemService) {
         this.itemService = itemService;
     }
@@ -39,5 +39,6 @@ public class ItemController {
                 .toUri();
         return ResponseEntity.created(location).body(newItem);
     }
+
 
 }
