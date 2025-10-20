@@ -11,19 +11,19 @@ import lombok.Setter;
 @RequiredArgsConstructor
 public class ItemDTO {
 
-    @Positive(message = "ID предмета не может быть отрицательным")
+    @Positive(message = "ID предмета в корзине не может быть отрицательным")
     private Long id;
 
-    @NotNull(message = "Количество предметов обязательно для указания")
-    @Positive(message = "Количество предметов должно быть положительным")
+    @NotNull(message = "Количество предметов в корзине обязательно для указания")
+    @Positive(message = "Количество предметов в корзине должно быть положительным")
     private Long quantity;
 
     @NotNull(message = "ID корзины обязательно для указания")
     @Positive(message = "ID корзины должен быть положительным")
     private Long bin_id;
 
-    @NotNull(message = "ID номенклатуры товара обязательно для указания")
-    @Positive(message = "ID номенклатуры товара должен быть положительным")
+    @NotNull(message = "ID номенклатуры товара в корзине обязательно для указания")
+    @Positive(message = "ID номенклатуры товара в корзине должен быть положительным")
     private Long product_id;
 
 }
