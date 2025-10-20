@@ -13,14 +13,17 @@ import java.util.List;
 @Mapper(componentModel = "spring")
 public interface ProductMapper {
 
-    @Mapping(target = "categoryId", source = "category.id")
+//    @Mapping(target = "items",ignore = true)
+    @Mapping(target = "categoryId",source = "category.id")
     ProductDTO toDTO(ProductEntity productEntity);
 
-    @Mapping(target = "category", ignore = true)
+//    @Mapping(target = "items", ignore = true)
+    @Mapping(source = "categoryId", target = "category.id")
     ProductEntity toEntity(ProductDTO productDTO);
 
     @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.SET_TO_NULL)
-    @Mapping(target = "category", ignore = true)
+    @Mapping(source = "categoryId", target = "category.id")
+//    @Mapping(target = "items", ignore = true)
     void updateEntityFromDto(ProductDTO dto, @MappingTarget ProductEntity entity);
 
     List<ProductDTO> toDtoList(List<ProductEntity> productEntities);

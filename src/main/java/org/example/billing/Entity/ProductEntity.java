@@ -48,5 +48,5 @@ public class ProductEntity {
     private boolean isActive;
 
     @OneToMany(mappedBy = "product",cascade = CascadeType.ALL,fetch = FetchType.LAZY,orphanRemoval = true)
-    private List<ItemEntity> items = new ArrayList<ItemEntity>();
+    private List<ItemEntity> items = new ArrayList<>();
 }

@@ -48,7 +48,7 @@ public class UserRestController {
         if (!userDTO.getId().equals(id)) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"Path id not match body id");
         }
-        userDTO.setId(id);
+         userDTO.setId(id);
         return ResponseEntity.ok(userService.updateUser(userDTO));
     }
 
